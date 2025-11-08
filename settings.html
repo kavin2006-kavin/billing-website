@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Settings</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Menu</a>
+                <a href="cart.html" class="nav-link">Cart</a>
+                <a href="manage-menu.html" class="nav-link">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link">Sales Report</a>
+                <a href="order-history.html" class="nav-link">Order History</a>
+                <a href="settings.html" class="nav-link active">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="settings-container">
+            <div class="settings-section">
+                <h2>Restaurant Information</h2>
+                <form id="restaurant-form" onsubmit="event.preventDefault(); saveRestaurantInfo();">
+                    <div class="form-group">
+                        <label for="restaurant-name">Restaurant Name *</label>
+                        <input type="text" id="restaurant-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-address">Address</label>
+                        <textarea id="restaurant-address" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-contact">Contact Number *</label>
+                        <input type="tel" id="restaurant-contact" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-upi">UPI ID *</label>
+                        <input type="text" id="restaurant-upi" placeholder="yourname@paytm or yourname@ybl or yourname@okaxis" required>
+                        <small style="color: #666; font-size: 0.85rem; display: block; margin-top: 5px;">Enter your UPI ID (e.g., yourname@paytm, yourname@ybl, yourname@okaxis)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="restaurant-tax">Tax Rate (%)</label>
+                        <input type="number" id="restaurant-tax" step="0.01" min="0" max="100" value="5">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </form>
+            </div>
+
+            <div class="settings-section">
+                <h2>Payment QR Code</h2>
+                <p style="color: #666; margin-bottom: 15px;">Upload your own QR code image for payments, or leave empty to use auto-generated QR code from UPI ID.</p>
+                <div class="form-group">
+                    <label for="qr-code-upload">Upload QR Code Image</label>
+                    <input type="file" id="qr-code-upload" accept="image/*" onchange="handleQRCodeUpload(event)">
+                    <small style="color: #666; font-size: 0.85rem; display: block; margin-top: 5px;">Upload a PNG, JPG, or JPEG image of your payment QR code</small>
+                </div>
+                <div id="qr-code-preview-container" style="display: none; margin-top: 20px;">
+                    <p style="font-weight: 600; margin-bottom: 10px;">Current QR Code:</p>
+                    <div id="qr-code-preview" style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 8px; display: inline-block;">
+                        <!-- Preview will be shown here -->
+                    </div>
+                    <button class="btn btn-secondary" onclick="removeQRCodeImage()" style="margin-top: 10px;">Remove QR Code Image</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Menu Management Password</h2>
+                <form id="password-form" onsubmit="event.preventDefault(); changePassword();">
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm New Password</label>
+                        <input type="password" id="confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+            </div>
+
+            <div class="settings-section">
+                <h2>Admin QR Code Management</h2>
+                <div id="qr-admin-section">
+                    <div class="password-prompt">
+                        <p>Enter admin password to access QR code management:</p>
+                        <input type="password" id="admin-qr-password" placeholder="Enter password" class="password-input">
+                        <button class="btn btn-primary" onclick="checkAdminPassword()">Access QR Management</button>
+                    </div>
+                </div>
+                <div id="qr-management-section" style="display: none;">
+                    <div class="qr-admin-controls">
+                        <h3>Generate QR Code</h3>
+                        <div class="form-group">
+                            <label for="qr-text">QR Code Content *</label>
+                            <textarea id="qr-text" rows="4" placeholder="Enter text, URL, or payment information for QR code"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="qr-size">QR Code Size</label>
+                            <select id="qr-size" class="date-select">
+                                <option value="200">Small (200x200)</option>
+                                <option value="300" selected>Medium (300x300)</option>
+                                <option value="400">Large (400x400)</option>
+                                <option value="500">Extra Large (500x500)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="generateAdminQRCode()">Generate QR Code</button>
+                        <button class="btn btn-secondary" onclick="downloadQRCode()" id="download-qr-btn" style="display: none;">Download QR Code</button>
+                    </div>
+                    <div id="admin-qr-display" class="admin-qr-display">
+                        <!-- QR code will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>Data Management</h2>
+                <div class="data-actions">
+                    <button class="btn btn-secondary" onclick="exportAllData()">Export All Data</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Billing</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Cart & Billing</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Menu</a>
+                <a href="cart.html" class="nav-link active">Cart</a>
+                <a href="manage-menu.html" class="nav-link">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link">Sales Report</a>
+                <a href="order-history.html" class="nav-link">Order History</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="cart-page">
+            <div class="cart-section">
+                <h2>Your Cart</h2>
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items will be loaded here -->
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2>Bill Summary</h2>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span id="tax-label">Tax:</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+                
+                <div class="cart-actions">
+                    <button class="btn btn-primary" onclick="generateQRCode()">Pay Now</button>
+                    <button class="btn btn-secondary" onclick="printBill()">Print Bill</button>
+                    <button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+                    <a href="index.html" class="btn btn-link">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="qr-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeQRModal()">&times;</span>
+            <h2>Payment</h2>
+            <div id="payment-info" class="payment-info"></div>
+            <div class="qr-code-container" id="qr-code">
+                <!-- QR code will be generated here -->
+            </div>
+            <div id="upi-id-display" class="upi-id-display"></div>
+            <div id="scan-button-container" class="scan-button-container"></div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeQRModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
+

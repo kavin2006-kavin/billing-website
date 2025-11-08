@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Restaurant Menu</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Menu</a>
+                <a href="cart.html" class="nav-link cart-link">
+                    Cart
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+                <a href="manage-menu.html" class="nav-link">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link">Sales Report</a>
+                <a href="order-history.html" class="nav-link">Order History</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="menu-header">
+            <h2>Our Menu</h2>
+            <p>Select items and add them to your cart</p>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Search menu items..." class="search-input" onkeyup="searchMenuItems()">
+            <button class="search-btn" onclick="searchMenuItems()">🔍</button>
+        </div>
+        
+        <div id="menu-container" class="menu-grid">
+            <!-- Menu items will be loaded here -->
+        </div>
+        
+        <div id="no-results" class="no-results">
+            <p>No menu items found matching your search.</p>
+        </div>
+    </main>
+
+    <!-- 🔒 Settings Login Section -->
+<section id="settings-login-section" style="display:none; text-align:center; margin-top:100px;">
+  <h2>Settings Access</h2>
+  <p>Please enter your password to continue.</p>
+  <input type="password" id="settings-password-input" placeholder="Enter password" style="padding:8px; width:200px;">
+  <button onclick="verifySettingsPassword()" style="padding:8px 16px; margin-left:10px;">Login</button>
+</section>
+
+<!-- ⚙️ Actual Settings Section -->
+<section id="settings-content" style="display:none;">
+  <!-- All your existing Settings content (restaurant info, password form, QR management, etc.) -->
+</section>
+
+
+    <footer>
+        <p>&copy; 2025 Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

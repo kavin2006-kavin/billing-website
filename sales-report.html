@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Report</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Sales Report</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Menu</a>
+                <a href="cart.html" class="nav-link">Cart</a>
+                <a href="manage-menu.html" class="nav-link">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link active">Sales Report</a>
+                <a href="order-history.html" class="nav-link">Order History</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Password Section -->
+        <div id="password-section" class="password-section">
+            <div class="password-box">
+                <h2>Enter Password</h2>
+                <p>Please enter the password to view sales reports.</p>
+                <input type="password" id="password-input" placeholder="Enter password" class="password-input">
+                <button class="btn btn-primary" onclick="checkPassword()">Submit</button>
+                <p class="password-hint">Default password: admin123</p>
+            </div>
+        </div>
+
+        <!-- Sales Report Section -->
+        <div id="sales-report-section" class="sales-report-section" style="display: none;">
+            <div class="report-header">
+                <h2>Monthly Sales Report</h2>
+                <div class="date-selectors">
+                    <label for="year-select">Year:</label>
+                    <select id="year-select" class="date-select"></select>
+                    <label for="month-select">Month:</label>
+                    <select id="month-select" class="date-select"></select>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="statistics-grid">
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p class="stat-value" id="total-revenue">₹0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <p class="stat-value" id="total-orders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Order Value</h3>
+                    <p class="stat-value" id="avg-order-value">₹0.00</p>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Daily Sales Trend</h3>
+                    <canvas id="daily-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Monthly Summary</h3>
+                    <canvas id="monthly-chart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Top Selling Items</h3>
+                    <canvas id="top-items-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/sales-report.js"></script>
+    <script>
+        // Password protection for Sales Report
+        function checkPassword() {
+            const password = document.getElementById('password-input').value;
+            const correctPassword = getMenuPassword();
+            
+            if (password === correctPassword) {
+                document.getElementById('password-section').style.display = 'none';
+                document.getElementById('sales-report-section').style.display = 'block';
+                // Initialize sales report after password check
+                if (typeof loadSalesReport === 'function') {
+                    loadSalesReport();
+                }
+            } else {
+                alert('Incorrect password!');
+                document.getElementById('password-input').value = '';
+            }
+        }
+        
+        // Allow Enter key to submit password
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password-input');
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        checkPassword();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

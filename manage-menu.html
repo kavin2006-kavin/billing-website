@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Manage Menu</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Menu</a>
+                <a href="cart.html" class="nav-link">Cart</a>
+                <a href="manage-menu.html" class="nav-link active">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link">Sales Report</a>
+                <a href="order-history.html" class="nav-link">Order History</a>
+                <a href="settings.html" class="nav-link">Settings</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Password Section -->
+        <div id="password-section" class="password-section">
+            <div class="password-box">
+                <h2>Enter Password</h2>
+                <p>Please enter the password to manage menu items.</p>
+                <input type="password" id="password-input" placeholder="Enter password" class="password-input">
+                <button class="btn btn-primary" onclick="checkPassword()">Submit</button>
+                <p class="password-hint">Default password: admin123</p>
+            </div>
+        </div>
+
+        <!-- Menu Management Section -->
+        <div id="menu-management-section" class="menu-management-section" style="display: none;">
+            <div class="section-header">
+                <h2>Menu Management</h2>
+                <button class="btn btn-primary" onclick="showMenuItemForm()">Add New Item</button>
+            </div>
+
+            <!-- Add/Edit Form -->
+            <div id="menu-item-form" class="menu-item-form" style="display: none;">
+                <h3 id="form-title">Add New Menu Item</h3>
+                <form onsubmit="event.preventDefault(); saveMenuItem();">
+                    <div class="form-group">
+                        <label for="item-name">Item Name *</label>
+                        <input type="text" id="item-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-price">Price (₹) *</label>
+                        <input type="number" id="item-price" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-image">Image URL</label>
+                        <input type="url" id="item-image" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="item-description">Description</label>
+                        <textarea id="item-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideMenuItemForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Menu Items List -->
+            <div id="menu-list" class="menu-list">
+                <!-- Menu items will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/menu-manager.js"></script>
+</body>
+</html>
+
